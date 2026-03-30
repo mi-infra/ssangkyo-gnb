@@ -36,6 +36,8 @@ const SHOPPING_MEGA: ShopCol[] = [
       { label: "전체보기", href: "/shop/all", dot: "all" },
       { label: "베스트", href: "/shop/best", dot: "best" },
       { label: "신상품", href: "/shop/new", dot: "new" },
+      { label: "타임딜", href: "/shop/deal-time", dot: "spicy" },
+      { label: "이번주 특가", href: "/shop/deal-weekly", dot: "best" },
     ],
   },
   {
@@ -100,33 +102,6 @@ const SHOPPING_MEGA: ShopCol[] = [
       { label: "캠핑용", href: "/shop/occ-camping", dot: "green" },
       { label: "혼밥 / 1인가구", href: "/shop/occ-solo", dot: "green" },
       { label: "아이반찬", href: "/shop/occ-kids", dot: "green" },
-    ],
-  },
-  {
-    title: "기획전 / 혜택",
-    en: "DEALS",
-    groups: [
-      {
-        groupTitle: "이달의 특가",
-        items: [
-          { label: "원데이 특가 [50%]", href: "/shop/deal-oneday", dot: "spicy" },
-          { label: "타임딜", href: "/shop/deal-time", dot: "spicy" },
-        ],
-      },
-      {
-        groupTitle: "회원 혜택",
-        items: [
-          { label: "회원 전용 할인", href: "/shop/deal-member", dot: "new" },
-          { label: "첫구매 쿠폰", href: "/shop/deal-first", dot: "new" },
-        ],
-      },
-      {
-        groupTitle: "공식몰 스페셜",
-        items: [
-          { label: "상시 특가", href: "/shop/deal-always", dot: "best" },
-          { label: "세트 할인", href: "/shop/deal-set", dot: "best" },
-        ],
-      },
     ],
   },
 ];
