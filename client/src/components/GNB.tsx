@@ -5,6 +5,7 @@
  * 쇼핑 메가 드롭다운: 전체상품(베스트·신상품 포함) / 메뉴별 / 간편식·밀키트 / 선물세트 / 맛&취향별 / 상황별추천 / 기획전·혜택
  */
 import { useState, useRef, useEffect } from "react";
+import { Link } from "wouter";
 import { ShoppingBag, Search, Heart, User, Menu, X, ChevronDown, ChevronRight } from "lucide-react";
 
 const STORES = [
@@ -32,9 +33,9 @@ const SHOPPING_MEGA: ShopCol[] = [
     en: "ALL",
     isAll: true,
     items: [
-      { label: "전체보기", href: "#shop", dot: "all" },
-      { label: "베스트", href: "#shop-best", dot: "best" },
-      { label: "신상품", href: "#shop-new", dot: "new" },
+      { label: "전체보기", href: "/shop/all", dot: "all" },
+      { label: "베스트", href: "/shop/best", dot: "best" },
+      { label: "신상품", href: "/shop/new", dot: "new" },
     ],
   },
   {
@@ -44,24 +45,24 @@ const SHOPPING_MEGA: ShopCol[] = [
       {
         groupTitle: "돼지갈비",
         items: [
-          { label: "매운맛", href: "#shop-pork-spicy", dot: "spicy" },
-          { label: "순한맛", href: "#shop-pork-mild", dot: "mild" },
-          { label: "간장맛", href: "#shop-pork-soy", dot: "soy" },
-          { label: "양념갈비", href: "#shop-pork-sauce", dot: "sauce" },
+          { label: "매운맛", href: "/shop/pork-spicy", dot: "spicy" },
+          { label: "순한맛", href: "/shop/pork-mild", dot: "mild" },
+          { label: "간장맛", href: "/shop/pork-soy", dot: "soy" },
+          { label: "양념갈비", href: "/shop/pork-sauce", dot: "sauce" },
         ],
       },
       {
         groupTitle: "삼겹살",
         items: [
-          { label: "생삼겹", href: "#shop-belly-raw", dot: "mild" },
-          { label: "숯불삼겹", href: "#shop-belly-charcoal", dot: "charcoal" },
+          { label: "생삼겹", href: "/shop/belly-raw", dot: "mild" },
+          { label: "숯불삼겹", href: "/shop/belly-charcoal", dot: "charcoal" },
         ],
       },
       {
         groupTitle: "떡갈비",
         items: [
-          { label: "오리지널", href: "#shop-tteok-original", dot: "mild" },
-          { label: "매운맛", href: "#shop-tteok-spicy", dot: "spicy" },
+          { label: "오리지널", href: "/shop/tteok-original", dot: "mild" },
+          { label: "매운맛", href: "/shop/tteok-spicy", dot: "spicy" },
         ],
       },
     ],
@@ -70,39 +71,39 @@ const SHOPPING_MEGA: ShopCol[] = [
     title: "간편식 / 밀키트",
     en: "MEAL KIT",
     items: [
-      { label: "밀키트", href: "#shop-kit", dot: "kit" },
-      { label: "완제품", href: "#shop-ready", dot: "kit" },
+      { label: "밀키트", href: "/shop/kit-milkit", dot: "kit" },
+      { label: "완제품", href: "/shop/kit-ready", dot: "kit" },
     ],
   },
   {
     title: "선물세트",
     en: "GIFT SET",
     items: [
-      { label: "전체 선물세트", href: "#shop-gift", dot: "set" },
-      { label: "명절 선물세트", href: "#shop-holiday", dot: "set" },
-      { label: "프리미엄 세트", href: "#shop-premium", dot: "set" },
-      { label: "가성비 세트", href: "#shop-value", dot: "set" },
+      { label: "전체 선물세트", href: "/shop/gift-all", dot: "set" },
+      { label: "명절 선물세트", href: "/shop/gift-holiday", dot: "set" },
+      { label: "프리미엄 세트", href: "/shop/gift-premium", dot: "set" },
+      { label: "가성비 세트", href: "/shop/gift-value", dot: "set" },
     ],
   },
   {
     title: "맛 & 취향별",
     en: "BY TASTE",
     items: [
-      { label: "매운맛", href: "#taste-spicy", dot: "spicy" },
-      { label: "순한맛", href: "#taste-mild", dot: "mild" },
-      { label: "달콤한맛", href: "#taste-sweet", dot: "sweet" },
-      { label: "숯불향", href: "#taste-charcoal", dot: "charcoal" },
+      { label: "매운맛", href: "/shop/taste-spicy", dot: "spicy" },
+      { label: "순한맛", href: "/shop/taste-mild", dot: "mild" },
+      { label: "달콤한맛", href: "/shop/taste-sweet", dot: "sweet" },
+      { label: "숯불향", href: "/shop/charcoal", dot: "charcoal" },
     ],
   },
   {
     title: "상황별 추천",
     en: "BY OCCASION",
     items: [
-      { label: "캠핑용", href: "#occ-camping", dot: "green" },
-      { label: "혼밥 / 1인가구", href: "#occ-solo", dot: "green" },
-      { label: "홈파티", href: "#occ-party", dot: "green" },
-      { label: "아이반찬", href: "#occ-kids", dot: "green" },
-      { label: "술안주", href: "#occ-snack", dot: "green" },
+      { label: "캠핑용", href: "/shop/occ-camping", dot: "green" },
+      { label: "혼밥 / 1인가구", href: "/shop/occ-solo", dot: "green" },
+      { label: "홈파티", href: "/shop/occ-party", dot: "green" },
+      { label: "아이반찬", href: "/shop/occ-kids", dot: "green" },
+      { label: "술안주", href: "/shop/occ-snack", dot: "green" },
     ],
   },
   {
@@ -112,22 +113,22 @@ const SHOPPING_MEGA: ShopCol[] = [
       {
         groupTitle: "이달의 특가",
         items: [
-          { label: "원데이 특가 [50%]", href: "#deal-oneday", dot: "spicy" },
-          { label: "타임딜", href: "#deal-time", dot: "spicy" },
+          { label: "원데이 특가 [50%]", href: "/shop/deal-oneday", dot: "spicy" },
+          { label: "타임딜", href: "/shop/deal-time", dot: "spicy" },
         ],
       },
       {
         groupTitle: "회원 혜택",
         items: [
-          { label: "회원 전용 할인", href: "#deal-member", dot: "new" },
-          { label: "첫구매 쿠폰", href: "#deal-first", dot: "new" },
+          { label: "회원 전용 할인", href: "/shop/deal-member", dot: "new" },
+          { label: "첫구매 쿠폰", href: "/shop/deal-first", dot: "new" },
         ],
       },
       {
         groupTitle: "공식몰 스페셜",
         items: [
-          { label: "상시 특가", href: "#deal-always", dot: "best" },
-          { label: "세트 할인", href: "#deal-set", dot: "best" },
+          { label: "상시 특가", href: "/shop/deal-always", dot: "best" },
+          { label: "세트 할인", href: "/shop/deal-set", dot: "best" },
         ],
       },
     ],
@@ -181,7 +182,7 @@ const NAV_ITEMS = [
 /* ────────────────────────────────────────────────
    데스크톱 메가 드롭다운 컬럼
 ──────────────────────────────────────────────── */
-function MegaCol({ col, isLast }: { col: ShopCol; isLast: boolean }) {
+function MegaCol({ col, isLast, onClose }: { col: ShopCol; isLast: boolean; onClose: () => void }) {
   return (
     <div
       className={`px-4 flex-shrink-0 ${!isLast ? "border-r border-[#EFEFEF]" : ""}`}
@@ -205,13 +206,14 @@ function MegaCol({ col, isLast }: { col: ShopCol; isLast: boolean }) {
               <ul className="space-y-0.5">
                 {g.items.map((it) => (
                   <li key={it.label}>
-                    <a
+                    <Link
                       href={it.href}
+                      onClick={onClose}
                       className="flex items-center gap-2 px-1.5 py-[5px] rounded text-[12.5px] text-[#444] hover:bg-[#FAF7F2] hover:text-[#C8A96E] transition-all duration-150 whitespace-nowrap"
                     >
                       <span className={`w-[5px] h-[5px] rounded-full flex-shrink-0 ${DOT_COLORS[it.dot] || "bg-gray-400"}`} />
                       {it.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -225,14 +227,15 @@ function MegaCol({ col, isLast }: { col: ShopCol; isLast: boolean }) {
         <ul className="space-y-0.5">
           {col.items.map((it) => (
             <li key={it.label}>
-              <a
+              <Link
                 href={it.href}
+                onClick={onClose}
                 className={`flex items-center gap-2 px-1.5 py-[5px] rounded text-[12.5px] hover:bg-[#FAF7F2] hover:text-[#C8A96E] transition-all duration-150 whitespace-nowrap
                   ${col.isAll && it.label === "전체보기" ? "font-semibold text-[#1A1A1A]" : "text-[#444]"}`}
               >
                 <span className={`w-[5px] h-[5px] rounded-full flex-shrink-0 ${DOT_COLORS[it.dot] || "bg-gray-400"}`} />
                 {it.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -345,6 +348,7 @@ export default function GNB() {
   const handleMouseLeave = () => {
     leaveTimer.current = setTimeout(() => setActiveNav(null), 120);
   };
+  const closeNav = () => setActiveNav(null);
 
   return (
     <>
@@ -385,13 +389,13 @@ export default function GNB() {
         <div className="container flex items-center justify-between h-[72px]">
 
           {/* LOGO */}
-          <a href="/" className="flex items-center gap-2 flex-shrink-0">
+          <Link href="/" className="flex items-center gap-2 flex-shrink-0">
             <img
               src="https://ssangkyomall.com/Foxsens/images/logo.png"
               alt="쌍교숯불갈비"
               className="h-10 w-auto"
             />
-          </a>
+          </Link>
 
           {/* GNB — desktop */}
           <nav className="hidden md:flex items-center" onMouseLeave={handleMouseLeave}>
@@ -434,29 +438,29 @@ export default function GNB() {
                   >
                     <div className="flex px-4 pt-5 pb-4">
                       {SHOPPING_MEGA.map((col, ci) => (
-                        <MegaCol key={col.title} col={col} isLast={ci === SHOPPING_MEGA.length - 1} />
+                        <MegaCol key={col.title} col={col} isLast={ci === SHOPPING_MEGA.length - 1} onClose={closeNav} />
                       ))}
                     </div>
                     {/* Footer CTA */}
                     <div className="border-t border-[#F0F0F0] px-6 py-3 flex gap-2.5">
-                      <a
-                        href="#shop-best"
+                      <Link
+                        href="/shop/best"
                         className="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[12px] font-semibold text-[#444] border border-[#DDD] rounded-lg hover:border-[#C8A96E] hover:text-[#C8A96E] transition-all duration-150"
                       >
                         베스트 바로가기
-                      </a>
-                      <a
-                        href="#deal-oneday"
+                      </Link>
+                      <Link
+                        href="/shop/deal-oneday"
                         className="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[12px] font-semibold text-[#444] border border-[#DDD] rounded-lg hover:border-[#E85C3A] hover:text-[#E85C3A] transition-all duration-150"
                       >
                         이달의 특가
-                      </a>
-                      <a
-                        href="#shop"
+                      </Link>
+                      <Link
+                        href="/shop/all"
                         className="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[12px] font-semibold text-white bg-[#1A1A1A] rounded-lg hover:bg-[#C8A96E] transition-all duration-200"
                       >
                         전체 상품 보기 →
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 )}
