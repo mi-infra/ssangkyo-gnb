@@ -22,12 +22,8 @@ const SHOPPING_MEGA = [
     title: "전체상품",
     en: "ALL",
     isAll: true,
-    items: [{ label: "전체보기", href: "#shop", dot: "all" }],
-  },
-  {
-    title: "베스트",
-    en: "BEST",
     items: [
+      { label: "전체상품", href: "#shop", dot: "all" },
       { label: "베스트", href: "#shop-best", dot: "best" },
       { label: "신상품", href: "#shop-new", dot: "new" },
     ],
@@ -124,16 +120,44 @@ function MobileShoppingMenu({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="bg-[#FAFAF8] pb-2">
-      {/* 전체상품 — 단독 링크 */}
-      <a
-        href="#shop"
-        onClick={onClose}
-        className="flex items-center gap-2 px-5 py-3 text-[14px] font-bold text-[#C8A96E] border-b border-[#EFEFEF]"
-      >
-        <span className="text-lg">🛒</span> 전체상품
-      </a>
+      {/* 전체상품 — 아코디언 (전체상품/베스트/신상품) */}
+      {SHOPPING_MEGA.filter((c) => c.isAll).map((col) => (
+        <div key={col.title} className="border-b border-[#EFEFEF]">
+          <button
+            onClick={() => setOpenCat(openCat === col.title ? null : col.title)}
+            className="w-full flex items-center justify-between px-5 py-3"
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-[14px] font-bold text-[#C8A96E]">{col.title}</span>
+              <span className="text-[10px] font-semibold text-[#BBB] tracking-widest uppercase font-['Montserrat']">{col.en}</span>
+            </div>
+            <ChevronDown
+              size={15}
+              className={`text-[#AAA] transition-transform duration-200 ${
+                openCat === col.title ? "rotate-180 text-[#C8A96E]" : ""
+              }`}
+            />
+          </button>
+          {openCat === col.title && (
+            <div className="bg-white px-5 pb-3 pt-1 space-y-0.5">
+              {col.items.map((sub) => (
+                <a
+                  key={sub.label}
+                  href={sub.href}
+                  onClick={onClose}
+                  className="flex items-center gap-2.5 py-2.5 text-[13px] text-[#555] hover:text-[#C8A96E] transition-colors"
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${DOT_COLORS[sub.dot] || "bg-gray-400"}`} />
+                  {sub.label}
+                  <ChevronRight size={12} className="ml-auto text-[#CCC]" />
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
 
-      {/* 대분류 아코디언 */}
+      {/* 나머지 대분류 아코디언 (베스트 제외) */}
       {SHOPPING_MEGA.filter((c) => !c.isAll).map((col) => (
         <div key={col.title} className="border-b border-[#EFEFEF] last:border-0">
           <button
@@ -288,13 +312,19 @@ export default function GNB() {
                             <div className="text-[10px] font-semibold text-[#BBB] tracking-widest uppercase font-['Montserrat'] mt-0.5">{col.en}</div>
                           </div>
                           {col.isAll ? (
-                            <a
-                              href={col.items[0].href}
-                              className="flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-lg bg-[#F8F8F8] hover:bg-[#FAF7F2] hover:text-[#C8A96E] text-[#333] text-[13px] font-semibold transition-all duration-150 text-center"
-                            >
-                              <span className="text-2xl">🛒</span>
-                              전체보기
-                            </a>
+                            <ul className="space-y-0.5">
+                              {col.items.map((subItem) => (
+                                <li key={subItem.label}>
+                                  <a
+                                    href={subItem.href}
+                                    className="flex items-center gap-2 px-2 py-1.5 rounded-md text-[13px] text-[#555] hover:bg-[#FAF7F2] hover:text-[#C8A96E] transition-all duration-150 whitespace-nowrap"
+                                  >
+                                    <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${DOT_COLORS[subItem.dot] || "bg-gray-400"}`} />
+                                    {subItem.label}
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
                           ) : (
                             <ul className="space-y-0.5">
                               {col.items.map((item) => (
