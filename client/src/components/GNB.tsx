@@ -6,7 +6,7 @@
  * - 쇼핑 메뉴: 7컬럼 메가 드롭다운 (전체/베스트/돼지갈비/삼겹살/떡갈비/밀키트/선물세트)
  */
 import { useState, useRef, useEffect } from "react";
-import { ShoppingBag, Search, Heart, User, Menu, X, ChevronDown } from "lucide-react";
+import { ShoppingBag, Search, Heart, User, Menu, X, ChevronDown, ChevronRight } from "lucide-react";
 
 const STORES = [
   { name: "담양본점", href: "#store-1" },
@@ -117,6 +117,67 @@ const DOT_COLORS: Record<string, string> = {
   kit: "bg-[#7B5EA7]",
   all: "bg-[#999]",
 };
+
+/* ── 모바일 쇼핑 메뉴: 대분류/소분류 아코디언 ── */
+function MobileShoppingMenu({ onClose }: { onClose: () => void }) {
+  const [openCat, setOpenCat] = useState<string | null>(null);
+
+  return (
+    <div className="bg-[#FAFAF8] pb-2">
+      {/* 전체상품 — 단독 링크 */}
+      <a
+        href="#shop"
+        onClick={onClose}
+        className="flex items-center gap-2 px-5 py-3 text-[14px] font-bold text-[#C8A96E] border-b border-[#EFEFEF]"
+      >
+        <span className="text-lg">🛒</span> 전체상품
+      </a>
+
+      {/* 대분류 아코디언 */}
+      {SHOPPING_MEGA.filter((c) => !c.isAll).map((col) => (
+        <div key={col.title} className="border-b border-[#EFEFEF] last:border-0">
+          <button
+            onClick={() => setOpenCat(openCat === col.title ? null : col.title)}
+            className="w-full flex items-center justify-between px-5 py-3"
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-[14px] font-bold text-[#222]">{col.title}</span>
+              <span className="text-[10px] font-semibold text-[#BBB] tracking-widest uppercase font-['Montserrat']">{col.en}</span>
+            </div>
+            <ChevronDown
+              size={15}
+              className={`text-[#AAA] transition-transform duration-200 ${
+                openCat === col.title ? "rotate-180 text-[#C8A96E]" : ""
+              }`}
+            />
+          </button>
+
+          {/* 소분류 */}
+          {openCat === col.title && (
+            <div className="bg-white px-5 pb-3 pt-1 space-y-0.5">
+              {col.items.map((sub) => (
+                <a
+                  key={sub.label}
+                  href={sub.href}
+                  onClick={onClose}
+                  className="flex items-center gap-2.5 py-2.5 text-[13px] text-[#555] hover:text-[#C8A96E] transition-colors"
+                >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
+                      DOT_COLORS[sub.dot] || "bg-gray-400"
+                    }`}
+                  />
+                  {sub.label}
+                  <ChevronRight size={12} className="ml-auto text-[#CCC]" />
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function GNB() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -344,15 +405,7 @@ export default function GNB() {
                   </div>
                 )}
                 {item.mega && (
-                  <div className="bg-[#FAFAF8] px-5 pb-3">
-                    {SHOPPING_MEGA.flatMap((col) =>
-                      col.items.map((sub) => (
-                        <a key={sub.label} href={sub.href} className="block py-2 text-[13px] text-[#666] hover:text-[#C8A96E]" onClick={() => setMobileOpen(false)}>
-                          <span className="text-[#999] text-[11px] mr-1">[{col.title}]</span>{sub.label}
-                        </a>
-                      ))
-                    )}
-                  </div>
+                  <MobileShoppingMenu onClose={() => setMobileOpen(false)} />
                 )}
               </div>
             ))}
