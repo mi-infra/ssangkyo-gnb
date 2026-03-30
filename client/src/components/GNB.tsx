@@ -46,7 +46,6 @@ const SHOPPING_MEGA: ShopCol[] = [
         groupTitle: "돼지갈비",
         items: [
           { label: "매운맛", href: "/shop/pork-spicy", dot: "spicy" },
-          { label: "순한맛", href: "/shop/pork-mild", dot: "mild" },
           { label: "간장맛", href: "/shop/pork-soy", dot: "soy" },
           { label: "양념갈비", href: "/shop/pork-sauce", dot: "sauce" },
         ],
@@ -80,7 +79,6 @@ const SHOPPING_MEGA: ShopCol[] = [
     en: "GIFT SET",
     items: [
       { label: "전체 선물세트", href: "/shop/gift-all", dot: "set" },
-      { label: "명절 선물세트", href: "/shop/gift-holiday", dot: "set" },
       { label: "프리미엄 세트", href: "/shop/gift-premium", dot: "set" },
       { label: "가성비 세트", href: "/shop/gift-value", dot: "set" },
     ],
@@ -101,9 +99,7 @@ const SHOPPING_MEGA: ShopCol[] = [
     items: [
       { label: "캠핑용", href: "/shop/occ-camping", dot: "green" },
       { label: "혼밥 / 1인가구", href: "/shop/occ-solo", dot: "green" },
-      { label: "홈파티", href: "/shop/occ-party", dot: "green" },
       { label: "아이반찬", href: "/shop/occ-kids", dot: "green" },
-      { label: "술안주", href: "/shop/occ-snack", dot: "green" },
     ],
   },
   {
